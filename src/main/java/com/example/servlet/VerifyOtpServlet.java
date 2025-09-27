@@ -22,14 +22,11 @@ public class VerifyOtpServlet extends HttpServlet {
         response.setContentType("text/html");
 
         if (generatedOtp != null && enteredOtp.equals(generatedOtp)) {
-            // Optional: OTP session se hata dein taki koi dobara use na kar sake
-            session.removeAttribute("otp"); 
-            
-            response.getWriter().println("<h2>✅ OTP Verified Successfully!</h2>");
-            response.getWriter().println("<a href='index.html'>Go Back</a>");
+            session.removeAttribute("otp");
+            response.sendRedirect("success.html");
         } else {
-            response.getWriter().println("<h2>❌ Invalid OTP. Try Again.</h2>");
-            response.getWriter().println("<a href='verify.html'>Retry</a>");
+            response.sendRedirect("error.html");
         }
+
     }
 }
